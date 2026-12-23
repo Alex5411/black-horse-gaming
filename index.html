@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>Black Horse Gaming | Play Free</title>
+<style>
+:root{--bg:#090b12;--panel:#111622;--panel2:#171f2e;--cyan:#00f5d4;--pink:#ff3cac;--text:#eef3ff;--muted:#9aa7bd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#17243b 0,transparent 34%),radial-gradient(circle at 90% 10%,#29132d 0,transparent 28%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090b12eF;border-bottom:1px solid #263247;backdrop-filter:blur(12px)}
+.nav{max-width:1120px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:900;letter-spacing:.5px;font-size:1.1rem}.brand span{color:var(--cyan);text-shadow:0 0 14px #00f5d488}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.92rem}nav a:hover{color:var(--cyan)}
+main{max-width:1120px;margin:auto;padding:28px 20px 60px}
+.hero{padding:42px 28px;border:1px solid #263247;border-radius:24px;background:linear-gradient(115deg,#121b2bdf,#20132add);box-shadow:0 18px 60px #0006;position:relative;overflow:hidden}
+.hero:after{content:"♞";position:absolute;right:35px;top:-48px;font-size:220px;color:#00f5d40c;transform:rotate(-12deg)}
+.eyebrow{color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:.76rem}
+h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.03;margin:10px 0 14px;max-width:720px}h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 24px #00f5d455}
+.hero p{color:var(--muted);max-width:600px;margin:0 0 22px}
+.btn{border:0;border-radius:12px;padding:11px 17px;font-weight:800;background:var(--cyan);color:#061014;cursor:pointer;box-shadow:0 0 20px #00f5d433}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.btn.alt{background:#263247;color:var(--text);box-shadow:none}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:34px 0 14px}.section-head h2{margin:0;font-size:1.45rem}.section-head p{margin:0;color:var(--muted);font-size:.9rem}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.game-card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid #273449;border-radius:18px;padding:18px;min-height:205px;display:flex;flex-direction:column;transition:.2s}
+.game-card:hover{border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 10px 32px #00f5d414}
+.game-icon{font-size:2.2rem;margin-bottom:10px}.game-card h3{margin:0 0 4px}.game-card p{color:var(--muted);font-size:.9rem;margin:0 0 16px}.game-card .btn{margin-top:auto;align-self:flex-start}
+.tag{font-size:.7rem;color:var(--cyan);border:1px solid #00f5d455;border-radius:20px;padding:3px 8px;display:inline-block;margin-bottom:8px}
+.play-area{margin-top:30px;padding:20px;border:1px solid #2a3b50;border-radius:20px;background:#0e1420;scroll-margin-top:90px}
+.play-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.play-top h2{margin:0}.game-screen{margin-top:16px;background:#080d16;border:1px solid #263247;border-radius:14px;padding:18px;min-height:220px;text-align:center}
+canvas{max-width:100%;background:#07111a;border:1px solid #24374a;border-radius:10px;touch-action:none}
+.score{color:var(--cyan);font-weight:800;margin:10px}
+.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(48px,75px));gap:8px;justify-content:center;margin:18px auto}
+.tile{height:62px;border:1px solid #33445d;border-radius:10px;background:#172235;color:var(--text);font-size:1.4rem;cursor:pointer}
+.tile.open{background:#153b43;border-color:var(--cyan)}
+footer{text-align:center;color:var(--muted);border-top:1px solid #263247;padding:24px;font-size:.85rem}
+@media(max-width:760px){.games{grid-template-columns:1fr 1fr}.hero{padding:32px 20px}.hero:after{right:-25px;font-size:160px}nav a{margin-left:9px}}
+@media(max-width:480px){.games{grid-template-columns:1fr}.nav{padding:12px 14px}nav a{font-size:.8rem}.hero{padding:28px 18px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">♞ BLACK HORSE <span>GAMING</span></div><nav><a href="#games">Games</a><a href="#play">Play</a></nav></div></header>
+<main>
+<section class="hero"><div class="eyebrow">Your free gaming arena</div><h1>ENTER THE ARENA.<br><em>PLAY YOUR WAY.</em></h1><p>Quick browser games, neon vibes, and zero downloads. Pick a game and challenge yourself on mobile or PC.</p><a class="btn" href="#games" style="display:inline-block;text-decoration:none">Explore games ↓</a></section>
+<div class="section-head" id="games"><div><h2>Choose your game</h2><p>Free to play • Works in your browser</p></div></div>
+<section class="games">
+<article class="game-card"><div class="game-icon">🐍</div><span class="tag">ARCADE</span><h3>Neon Snake</h3><p>Eat the glowing dots, grow longer, and avoid the walls.</p><button class="btn" onclick="openGame('snake')">Play now</button></article>
+<article class="game-card"><div class="game-icon">⚡</div><span class="tag">REFLEX</span><h3>Tap Rush</h3><p>Tap as many times as you can before the timer runs out.</p><button class="btn" onclick="openGame('tap')">Play now</button></article>
+<article class="game-card"><div class="game-icon">🧠</div><span class="tag">PUZZLE</span><h3>Memory Match</h3><p>Flip the tiles and find all matching pairs.</p><button class="btn" onclick="openGame('memory')">Play now</button></article>
+</section>
+<section class="play-area" id="play"><div class="play-top"><h2 id="gameTitle">Select a game to start</h2><button class="btn alt" onclick="resetCurrent()">Restart</button></div><div class="game-screen" id="screen"><p style="color:#9aa7bd">Choose one of the games above to begin playing.</p></div></section>
+</main>
+<footer>© <span id="year"></span> Black Horse Gaming • Made for players</footer>
+<script>
+const screen=document.getElementById('screen'),title=document.getElementById('gameTitle');let current='',snakeTimer=null,tapTimer=null,tapCount=0,tapLeft=10,first=null,matches=0,lock=false;
+document.getElementById('year').textContent=new Date().getFullYear();
+function stopTimers(){clearInterval(snakeTimer);clearInterval(tapTimer);snakeTimer=tapTimer=null}
+function openGame(which){stopTimers();current=which;document.getElementById('play').scrollIntoView({behavior:'smooth'});if(which==='snake')startSnake();if(which==='tap')startTap();if(which==='memory')startMemory()}
+function resetCurrent(){if(current)openGame(current)}
+function startTap(){title.textContent='⚡ Tap Rush';tapCount=0;tapLeft=10;screen.innerHTML=`<p>Hit the button as fast as you can!</p><div class="score" id="tapScore">Taps: 0</div><button class="btn" id="tapButton" style="font-size:1.3rem;padding:20px 38px">TAP!</button><p id="tapTime">Time left: 10s</p>`;document.getElementById('tapButton').onclick=()=>{if(tapLeft>0){tapCount++;document.getElementById('tapScore').textContent='Taps: '+tapCount}};tapTimer=setInterval(()=>{tapLeft--;document.getElementById('tapTime').textContent='Time left: '+tapLeft+'s';if(tapLeft<=0){stopTimers();document.getElementById('tapButton').disabled=true;document.getElementById('tapTime').textContent='Time up! Final score: '+tapCount}},1000)}
+function startMemory(){title.textContent='🧠 Memory Match';let vals=['🍒','🚀','👾','⭐','🎮','💎','🐉','🔥'];let deck=[...vals,...vals].sort(()=>Math.random()-.5);first=null;matches=0;lock=false;screen.innerHTML='<p>Find all 8 matching pairs.</p><div class="score" id="memScore">Pairs: 0 / 8</div><div class="memory-grid" id="memoryGrid"></div>';let grid=document.getElementById('memoryGrid');deck.forEach((v)=>{let b=document.createElement('button');b.className='tile';b.textContent='?';b.dataset.value=v;b.onclick=()=>{if(lock||b.classList.contains('open')||b.classList.contains('done'))return;b.textContent=v;b.classList.add('open');if(!first){first=b;return}if(first.dataset.value===v){first.classList.add('done');b.classList.add('done');first.disabled=b.disabled=true;first=null;matches++;document.getElementById('memScore').textContent='Pairs: '+matches+' / 8';if(matches===8)document.getElementById('memScore').textContent='🏆 You won! All pairs found.'}else{lock=true;let prev=first;first=null;setTimeout(()=>{prev.textContent=b.textContent='?';prev.classList.remove('open');b.classList.remove('open');lock=false},750)}};grid.appendChild(b)})}
+function startSnake(){title.textContent='🐍 Neon Snake';screen.innerHTML='<p>Use arrow keys or swipe on the board. Eat the cyan food.</p><div class="score" id="snakeScore">Score: 0</div><canvas id="snakeCanvas" width="360" height="360"></canvas><div class="controls"><button class="btn alt" onclick="changeDir(0,-1)">↑</button><button class="btn alt" onclick="changeDir(-1,0)">←</button><button class="btn alt" onclick="changeDir(0,1)">↓</button><button class="btn alt" onclick="changeDir(1,0)">→</button></div><p id="snakeMsg" style="color:#9aa7bd">Press an arrow key or direction button to start.</p>';let c=document.getElementById('snakeCanvas'),ctx=c.getContext('2d');let cells=18,size=20,s=[{x:8,y:9},{x:7,y:9},{x:6,y:9}],d={x:1,y:0},next={x:1,y:0},food={x:13,y:9},score=0,alive=true,started=false;window.changeDir=(x,y)=>{if(x!==-d.x||y!==-d.y)next={x,y};started=true};function draw(){ctx.clearRect(0,0,360,360);ctx.fillStyle='#00f5d4';ctx.shadowColor='#00f5d4';ctx.shadowBlur=12;ctx.fillRect(food.x*size+3,food.y*size+3,14,14);ctx.shadowBlur=0;s.forEach((p,i)=>{ctx.fillStyle=i?'#168c91':'#00f5d4';ctx.fillRect(p.x*size+1,p.y*size+1,18,18)});if(!started)document.getElementById('snakeMsg').textContent='Press an arrow key or direction button to start.'}function tick(){if(!alive)return;if(!started){draw();return}d=next;let h={x:s[0].x+d.x,y:s[0].y+d.y};if(h.x<0||h.y<0||h.x>=cells||h.y>=cells||s.some(p=>p.x===h.x&&p.y===h.y)){alive=false;stopTimers();document.getElementById('snakeMsg').textContent='Game over! Press Restart to play again.';return}s.unshift(h);if(h.x===food.x&&h.y===food.y){score++;document.getElementById('snakeScore').textContent='Score: '+score;food={x:Math.floor(Math.random()*cells),y:Math.floor(Math.random()*cells)}}else s.pop();draw()}draw();snakeTimer=setInterval(tick,125);let key=e=>{let m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};if(m[e.key]){e.preventDefault();changeDir(...m[e.key])}};document.onkeydown=key;let sx=0,sy=0;c.ontouchstart=e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY};c.ontouchend=e=>{let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>Math.abs(dy))changeDir(dx>0?1:-1,0);else changeDir(0,dy>0?1:-1)}}
+</script>
+</body></html>
