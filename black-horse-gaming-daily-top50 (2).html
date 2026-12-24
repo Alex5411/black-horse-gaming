@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b13"><title>Black Horse Gaming</title>
+<style>
+:root{--bg:#080b13;--panel:#121b2a;--line:#29384e;--cyan:#00f5d4;--pink:#ff3cac;--txt:#eef4ff;--muted:#9ba9bf}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0,#17263d,transparent 32%),radial-gradient(circle at 90% 5%,#29142f,transparent 25%),var(--bg);color:var(--txt);font:15px/1.5 system-ui,sans-serif}
+button,input,select{font:inherit;border-radius:10px}button{background:var(--cyan);color:#061116;border:0;padding:11px 15px;font-weight:800;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button.alt{background:#29384e;color:white}input,select{display:block;width:100%;padding:12px;background:#08111e;border:1px solid #34445c;color:white;margin:6px 0 13px}
+header{position:sticky;top:0;background:#080b13ed;border-bottom:1px solid var(--line);z-index:3}nav,main{max-width:1120px;margin:auto;padding:14px 20px}nav{display:flex;justify-content:space-between;gap:15px;align-items:center}.brand{font-weight:950}.brand b,h1 span{color:var(--cyan);text-shadow:0 0 18px #00f5d455}nav a{color:#aab8cc;text-decoration:none;margin-left:12px}
+main{padding-top:24px}.hero,.panel,.card{border:1px solid var(--line);border-radius:18px;background:linear-gradient(125deg,#121d2e,#1b1429);padding:22px}.hero{padding:34px;position:relative;overflow:hidden}.k{color:var(--cyan);font-size:.75rem;letter-spacing:2px;font-weight:800}h1{font-size:clamp(2.1rem,6vw,3.8rem);line-height:1.05;margin:10px 0}h2{margin:0 0 12px}.muted,p{color:var(--muted)}.section{margin-top:26px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.card{background:#121b2a;padding:17px}.card h3{margin:5px 0}.card p{font-size:.9rem;min-height:38px}.game-icon{font-size:2.2rem}.gamebox{background:#070d17;border:1px solid var(--line);border-radius:13px;padding:18px;text-align:center;margin-top:12px;min-height:160px}.big{font-size:2rem;color:var(--cyan);font-weight:900}.list{display:grid;gap:7px}.item{padding:9px;background:#091321;border:1px solid var(--line);border-radius:9px;display:flex;justify-content:space-between;gap:10px;align-items:center}.hidden{display:none!important}.memory{display:grid;grid-template-columns:repeat(4,56px);gap:7px;justify-content:center}.memory button{height:56px;padding:0;background:#1a2940;color:white;font-size:1.2rem}canvas{max-width:100%;touch-action:none;background:#07111a;border:1px solid var(--line);border-radius:9px}label{color:var(--muted);font-size:.85rem}footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--line);margin-top:35px}
+#authGate{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 15% 10%,#17263d,#080b13 55%,#1d1024);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.auth-card{width:min(440px,100%);border:1px solid #34445c;border-radius:22px;padding:25px;background:linear-gradient(145deg,#142238,#171326);box-shadow:0 20px 80px #0009}.auth-logo{text-align:center;font-weight:950;font-size:1.25rem}.auth-logo span{color:var(--cyan)}.auth-tabs{display:flex;gap:8px;margin:18px 0}.auth-tabs button{flex:1}.auth-tabs .active{background:var(--cyan);color:#061116}.auth-tabs .inactive{background:#29384e;color:#fff}.notice{font-size:.88rem;min-height:24px;color:#ffc5df}.top-actions{display:flex;gap:8px;align-items:center}.badge{font-size:.8rem;color:var(--cyan)}
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}.hero{padding:25px 18px}}@media(max-width:520px){.grid{grid-template-columns:1fr}nav{padding:12px}nav a{font-size:.76rem;margin-left:5px}.brand{font-size:.85rem}.hero{padding:22px 16px}.auth-card{padding:20px}}
+</style>
+</head>
+<body>
+<div id="authGate">
+ <div class="auth-card">
+  <div class="auth-logo">♞ BLACK HORSE <span>GAMING</span></div>
+  <p style="text-align:center">Sign in or create an account to enter the arena.</p>
+  <div class="auth-tabs"><button id="tabLogin" class="active" type="button">Log in</button><button id="tabSignup" class="inactive" type="button">Create account</button></div>
+  <form id="authForm">
+   <div id="usernameWrap" class="hidden"><label>Player name</label><input id="username" maxlength="24" autocomplete="nickname" placeholder="Your gaming name"></div>
+   <label>Email</label><input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
+   <label>Password</label><input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="At least 6 characters">
+   <button id="authSubmit" type="submit" style="width:100%">Log in</button>
+  </form>
+  <p id="authMessage" class="notice" role="status"></p>
+  <p style="font-size:.78rem;text-align:center">Free-to-play games only. No deposits or cash betting.</p>
+ </div>
+</div>
+
+<div id="site" class="hidden">
+<header><nav><div class="brand">♞ BLACK HORSE <b>GAMING</b></div><div class="top-actions"><span id="playerLabel" class="badge"></span><button class="alt" id="logoutBtn" type="button">Log out</button></div></nav></header>
+<main>
+<section class="hero"><div class="k">FREE BROWSER GAMING ARENA</div><h1>ENTER THE ARENA.<br><span>PLAY TO WIN.</span></h1><p>Arcade challenges, brain games, quick matches and friendly competition. Made for mobile and PC.</p><div class="row"><button onclick="document.querySelector('#games').scrollIntoView({behavior:'smooth'})">Browse games ↓</button><span class="badge">MEMBER ACCESS</span></div></section>
+<section class="section" id="games"><h2>🎮 Game arena</h2><p class="muted">Choose a game. Your scores are saved to your player account.</p><div class="grid" id="cards"></div><div class="panel" style="margin-top:13px"><h2 id="gameTitle">Choose a game</h2><div class="gamebox" id="gameArea">Select a game above to start playing.</div></div></section>
+<section class="section grid"><div class="panel" id="wallet"><h2>👛 Player wallet</h2><div class="big" id="walletPoints">0 points</div><p class="muted">Daily Top 50 rewards are credited after the daily reset.</p><p id="walletStatus" class="muted">Loading wallet…</p></div><div class="panel" id="dailyBoard"><h2>🌟 Today’s Top 50</h2><p class="muted">Daily scores reset at 12:00 AM India time.</p><div id="dailyScores" class="list">Loading daily leaderboard…</div><button class="alt" style="margin-top:10px" onclick="loadDaily()">Refresh</button></div><div class="panel" id="leaderboard"><h2>🏆 Leaderboard</h2><div id="scores" class="list">Loading scores…</div><button class="alt" style="margin-top:10px" onclick="loadScores()">Refresh</button></div><div class="panel" id="myScores"><h2>⭐ My best scores</h2><div id="personalScores" class="list">Loading your scores…</div></div><div class="panel" id="tournaments"><h2>🥇 Tournaments</h2><p>Join a free community tournament.</p><div id="tourList" class="list">Loading tournaments…</div><p id="tourMsg"></p></div></section>
+<section class="section panel hidden" id="admin"><h2>🛠 Admin dashboard</h2><label>Tournament name</label><input id="tourName" placeholder="Neon Friday Cup"><label>Game</label><select id="tourGame"></select><label>Start time (optional)</label><input id="tourStart" type="datetime-local"><label>Prize description (non-cash)</label><input id="tourPrize" placeholder="Profile badge / bragging rights"><button onclick="createTournament()">Create tournament</button><p id="adminMsg"></p><h3 style="margin-top:20px">Manage tournaments</h3><div id="adminList" class="list">Loading tournaments…</div></section>
+</main><footer>© <span id="year"></span> Black Horse Gaming · Free games · Play fair, have fun.</footer>
+</div>
+
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+// Public browser key only. Never put a service_role key in this file.
+const SUPABASE_URL='https://cbjqitphjyhklcwgiohs.supabase.co';
+const SUPABASE_KEY='sb_publishable_87Sb4PLVyF_mvUWu2ehktg_0joifNw_';
+const db=createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let user=null,gameTimer=null,authMode='login';
+const games=[
+ ['tap','⚡','Tap Rush','Tap as many times as possible in 10 seconds.'],
+ ['snake','🐍','Neon Snake','Eat the glowing food and avoid the walls.'],
+ ['memory','🧠','Memory Match','Find all eight matching pairs.'],
+ ['math','🔢','Quick Maths','Solve as many sums as you can in 30 seconds.'],
+ ['target','🎯','Target Click','Hit the moving target before time runs out.'],
+ ['reaction','🚦','Reaction Test','Wait for green and test your reflexes.'],
+ ['rps','✊','Rock Paper Scissors','Play five rounds against the computer.'],
+ ['guess','🔍','Number Detective','Guess the secret number in fewer tries.'],
+ ['whack','🐹','Whack-a-Star','Tap the star as it jumps around.'],
+ ['simon','🎨','Color Sequence','Repeat the growing color sequence.'],
+ ['ttt','⭕','Tic Tac Toe','Play a quick local two-player match.'],
+ ['words','🔤','Word Scramble','Unscramble as many words as you can.']
+];
+$('year').textContent=new Date().getFullYear();
+function escapeHtml(s){return String(s).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]))}
+function setAuthMode(mode){authMode=mode;$('tabLogin').className=mode==='login'?'active':'inactive';$('tabSignup').className=mode==='signup'?'active':'inactive';$('usernameWrap').classList.toggle('hidden',mode!=='signup');$('authSubmit').textContent=mode==='signup'?'Create account':'Log in';$('password').autocomplete=mode==='signup'?'new-password':'current-password';$('authMessage').textContent=''}
+$('tabLogin').onclick=()=>setAuthMode('login');$('tabSignup').onclick=()=>setAuthMode('signup');
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();$('authSubmit').disabled=true;$('authMessage').textContent='Please wait…';try{const email=$('email').value.trim(),password=$('password').value;if(authMode==='signup'){const username=$('username').value.trim();if(!username)throw Error('Enter a player name.');const {data,error}=await db.auth.signUp({email,password,options:{data:{username}}});if(error)throw error;if(!data.session){$('authMessage').textContent='Account created. Check your email to confirm, then log in here.'}else{$('authMessage').textContent='Account created! Opening the arena…';await showApp(data.session.user)}}else{const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await showApp(data.user)}}catch(err){$('authMessage').textContent=err.message||'Something went wrong.'}finally{$('authSubmit').disabled=false}});
+async function showApp(u){user=u;$('authGate').classList.add('hidden');$('site').classList.remove('hidden');$('playerLabel').textContent=u.user_metadata?.username||u.email||'Player';loadScores();loadTours();loadWallet();loadDaily();checkAdmin()}
+async function showGate(){user=null;$('site').classList.add('hidden');$('authGate').classList.remove('hidden');$('admin').classList.add('hidden');$('gameArea').textContent='Select a game above to start playing.';$('gameTitle').textContent='Choose a game';clearInterval(gameTimer)}
+$('logoutBtn').onclick=async()=>{await db.auth.signOut();await showGate();setAuthMode('login')};
+db.auth.onAuthStateChange((event,session)=>{if(session&& !user)showApp(session.user);if(!session)showGate()});
+const {data:{session}}=await db.auth.getSession();if(session)await showApp(session.user);else showGate();
+
+$('cards').innerHTML=games.map(g=>`<article class="card"><div class="game-icon">${g[1]}</div><h3>${g[2]}</h3><p>${g[3]}</p><button onclick="play('${g[0]}')">Play now</button></article>`).join('');
+$('tourGame').innerHTML=games.map(g=>`<option value="${g[0]}">${g[2]}</option>`).join('');
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function save(game,score){
+ if(!user){alert('Please log in to save scores.');return}
+ const safeScore=Math.max(0,Math.floor(Number(score)||0));
+ const {error}=await db.from('scores').insert({user_id:user.id,game,score:safeScore});
+ if(error){alert('Score could not be saved: '+error.message)}else{loadScores();loadDaily();loadWallet();alert('Score saved: '+safeScore)}
+}
+window.loadScores=async()=>{
+ const {data,error}=await db.from('scores').select('user_id,game,score,created_at,profiles(username)').order('score',{ascending:false}).limit(100);
+ if(error){$('scores').textContent=error.message;return}
+ const best=new Map();
+ for(const r of (data||[])){const k=(r.profiles?.username||'Player')+'|'+r.game;if(!best.has(k)||best.get(k).score<r.score)best.set(k,r)}
+ const rows=[...best.values()].sort((a,b)=>b.score-a.score).slice(0,20);
+ $('scores').innerHTML=rows.length?rows.map((r,i)=>`<div class="item"><span>#${i+1} ${esc(r.profiles?.username||'Player')} · ${esc(r.game)}</span><b>${r.score}</b></div>`).join(''):'No scores yet. Be the first!';
+ const mine=(data||[]).filter(r=>user&&r.user_id===user.id);
+ const personal=new Map(); for(const r of mine){if(!personal.has(r.game)||personal.get(r.game).score<r.score)personal.set(r.game,r)}
+ $('personalScores').innerHTML=personal.size?[...personal.values()].sort((a,b)=>b.score-a.score).map(r=>`<div class="item"><span>${esc(r.game)}</span><b>${r.score}</b></div>`).join(''):'You have not saved any scores yet.';
+}
+window.loadTours=async()=>{const {data,error}=await db.from('tournaments').select('id,name,game,starts_at,prize,status').in('status',['upcoming','live']).order('created_at',{ascending:false});$('tourList').innerHTML=error?esc(error.message):data?.length?data.map(t=>`<div class="item"><span><b>${esc(t.name)}</b><br><small>${esc(t.game)} · ${esc(t.status)}</small></span><button onclick="joinTour(${t.id})">Join</button></div>`).join(''):'No open tournaments yet.'}
+window.joinTour=async id=>{if(!user)return;const {error}=await db.from('tournament_entries').insert({tournament_id:id,user_id:user.id});$('tourMsg').textContent=error?error.message:'You joined the tournament!'}
+
+function istDayStartIso(){
+ const now=new Date(), ist=new Date(now.getTime()+330*60000);
+ const midnightUtc=Date.UTC(ist.getUTCFullYear(),ist.getUTCMonth(),ist.getUTCDate());
+ return new Date(midnightUtc-330*60000).toISOString();
+}
+function istNextDayStartIso(){
+ return new Date(new Date(istDayStartIso()).getTime()+86400000).toISOString();
+}
+async function loadWallet(){
+ if(!user)return;
+ const {data,error}=await db.from('player_wallets').select('points').eq('user_id',user.id).maybeSingle();
+ if(error){$('walletPoints').textContent='— points';$('walletStatus').textContent='Wallet setup needed. Run the wallet SQL setup in Supabase.';return}
+ $('walletPoints').textContent=(data?.points??0)+' points';
+ $('walletStatus').textContent='No deposits. Points are earned from daily leaderboard rewards.';
+}
+window.loadDaily=async function(){
+ const start=istDayStartIso(),end=istNextDayStartIso();
+ const {data,error}=await db.from('scores').select('user_id,game,score,created_at,profiles(username)').gte('created_at',start).lt('created_at',end).order('score',{ascending:false}).limit(5000);
+ if(error){$('dailyScores').textContent='Could not load today’s leaderboard: '+error.message;return}
+ const totals=new Map();
+ (data||[]).forEach(r=>{
+   const old=totals.get(r.user_id)||{user_id:r.user_id,name:r.profiles?.username||'Player',score:0};
+   old.score+=Number(r.score)||0;totals.set(r.user_id,old);
+ });
+ const rows=[...totals.values()].sort((a,b)=>b.score-a.score).slice(0,50);
+ if(!rows.length){$('dailyScores').innerHTML='<p class="muted">No scores yet today. Play a game to appear here.</p>';return}
+ $('dailyScores').innerHTML=rows.map((r,i)=>'<div class="item"><span>#'+(i+1)+' '+escapeHtml(r.name)+'</span><b>'+r.score+'</b></div>').join('');
+}
+async function checkAdmin(){
+ if(!user)return;
+ const {data,error}=await db.from('profiles').select('is_admin').eq('id',user.id).maybeSingle();
+ if(!error&&data?.is_admin){$('admin').classList.remove('hidden');loadAdminTournaments()}
+}
+async function loadAdminTournaments(){
+ const {data,error}=await db.from('tournaments').select('id,name,game,status,starts_at').order('created_at',{ascending:false}).limit(30);
+ const box=$('adminList'); if(!box)return;
+ box.innerHTML=error?esc(error.message):(data||[]).map(t=>`<div class="item"><span><b>${esc(t.name)}</b><br><small>${esc(t.game)} · ${esc(t.status)}</small></span><select aria-label="Tournament status" onchange="updateTournamentStatus(${t.id},this.value)"><option value="upcoming" ${t.status==='upcoming'?'selected':''}>Upcoming</option><option value="live" ${t.status==='live'?'selected':''}>Live</option><option value="completed" ${t.status==='completed'?'selected':''}>Completed</option></select></div>`).join('')||'No tournaments yet.';
+}
+window.updateTournamentStatus=async(id,status)=>{
+ const {error}=await db.from('tournaments').update({status}).eq('id',id);
+ $('adminMsg').textContent=error?error.message:'Tournament status updated.';
+ if(!error){loadAdminTournaments();loadTours()}
+}
+window.createTournament=async()=>{if(!user)return;const name=$('tourName').value.trim();if(!name)return $('adminMsg').textContent='Enter a tournament name.';const start=$('tourStart').value?new Date($('tourStart').value).toISOString():null;const {error}=await db.from('tournaments').insert({name,game:$('tourGame').value,starts_at:start,prize:$('tourPrize').value.trim()||null,status:'upcoming',created_by:user.id});$('adminMsg').textContent=error?error.message:'Tournament created!';if(!error){loadTours();loadAdminTournaments()}};
+
+window.play=id=>{clearInterval(gameTimer);const g=games.find(x=>x[0]===id);$('gameTitle').textContent=g[2];const a=$('gameArea');a.innerHTML='';if(id==='tap')tapGame(a);if(id==='memory')memoryGame(a);if(id==='math')mathGame(a);if(id==='reaction')reactionGame(a);if(id==='target')targetGame(a);if(id==='snake')snakeGame(a);if(id==='rps')rpsGame(a);if(id==='guess')guessGame(a);if(id==='whack')whackGame(a);if(id==='simon')simonGame(a);if(id==='ttt')tttGame(a);if(id==='words')wordsGame(a);$('gameTitle').scrollIntoView({behavior:'smooth',block:'center'})};
+function tapGame(a){let n=0,t=10;a.innerHTML='<div class="big" id="n">0</div><button id="tap">TAP!</button><p id="time">10 seconds</p>';$('tap').onclick=()=>{if(t>0)$('n').textContent=++n};gameTimer=setInterval(()=>{t--;$('time').textContent=t+' seconds';if(t<=0){clearInterval(gameTimer);$('tap').disabled=true;save('tap',n)}},1000)}
+function memoryGame(a){let f=['🐉','⭐','🎮','💎','🔥','🚀','🍒','👾'],d=[...f,...f].sort(()=>Math.random()-.5),first=null,p=0,lock=false;a.innerHTML='<div class="big" id="mn">0 / 8</div><div class="memory" id="mg"></div>';d.forEach(v=>{let b=document.createElement('button');b.textContent='?';b.onclick=()=>{if(lock||b.disabled||b.classList.contains('open'))return;b.textContent=v;b.classList.add('open');if(!first){first=b;return}if(first.textContent===v){first.disabled=b.disabled=true;first=null;p++;$('mn').textContent=p+' / 8';if(p===8)save('memory',800)}else{let x=first;first=null;lock=true;setTimeout(()=>{x.textContent=b.textContent='?';x.classList.remove('open');b.classList.remove('open');lock=false},650)}};$('mg').append(b)})}
+function mathGame(a){let n=0,t=30,ans=0;a.innerHTML='<div class="big" id="qn">0</div><h2 id="q"></h2><input id="qa" inputmode="numeric" placeholder="Answer"><button id="qs">Submit</button><p id="qt">30 seconds</p>';function next(){let x=1+Math.random()*20|0,y=1+Math.random()*20|0;ans=x+y;$('q').textContent=x+' + '+y+' = ?';$('qa').value=''}next();$('qs').onclick=()=>{if(+$('qa').value===ans){n++;$('qn').textContent=n}next()};gameTimer=setInterval(()=>{t--;$('qt').textContent=t+' seconds';if(t<=0){clearInterval(gameTimer);$('qs').disabled=true;save('math',n)}},1000)}
+function reactionGame(a){let state='idle',start=0,wait;a.innerHTML='<p>Press start. Wait for green, then tap.</p><div class="big" id="ro">Ready?</div><button id="rb">Start</button>'; $('rb').onclick=()=>{if(state==='idle'||state==='done'){state='waiting';$('ro').textContent='Wait…';$('ro').style.color='#ff3cac';wait=setTimeout(()=>{state='go';start=performance.now();$('ro').textContent='GO!';$('ro').style.color='#4ade80'},1000+Math.random()*2500)}else if(state==='waiting'){clearTimeout(wait);state='done';$('ro').textContent='Too early! Try again.';$('rb').textContent='Restart'}else if(state==='go'){let ms=Math.round(performance.now()-start);state='done';$('ro').textContent=ms+' ms';$('rb').textContent='Play again';save('reaction',Math.max(1,1000-ms))}}}
+function targetGame(a){let n=0,t=15;a.innerHTML='<div class="big" id="tn">0</div><div id="zone" style="height:160px;background:#0b1421;position:relative"><button id="target" style="position:absolute;left:40%;top:40%;border-radius:50%">✦</button></div><p id="tt">15 seconds</p>';function move(){$('target').style.left=Math.random()*75+'%';$('target').style.top=Math.random()*65+'%'}$('target').onclick=()=>{$('tn').textContent=++n;move()};gameTimer=setInterval(()=>{t--;$('tt').textContent=t+' seconds';if(t<=0){clearInterval(gameTimer);$('target').disabled=true;save('target',n)}},1000)}
+function snakeGame(a){a.innerHTML='<p>Use arrow buttons or swipe to turn.</p><canvas id="sc" width="320" height="320"></canvas><div class="big" id="sn">0</div><p id="si">Eat food, avoid walls.</p><div class="row"><button class="alt" onclick="window.snakeDir(0,-1)">↑</button><button class="alt" onclick="window.snakeDir(-1,0)">←</button><button class="alt" onclick="window.snakeDir(0,1)">↓</button><button class="alt" onclick="window.snakeDir(1,0)">→</button></div>';let c=$('sc'),ctx=c.getContext('2d'),s=[{x:7,y:8},{x:6,y:8}],d={x:1,y:0},nd={x:1,y:0},food={x:12,y:8},score=0,alive=true;window.snakeDir=(x,y)=>{if(x!==-d.x||y!==-d.y)nd={x,y}};function draw(){ctx.clearRect(0,0,320,320);ctx.fillStyle='#ff3cac';ctx.fillRect(food.x*16+3,food.y*16+3,10,10);s.forEach((q,i)=>{ctx.fillStyle=i?'#168c91':'#00f5d4';ctx.fillRect(q.x*16+1,q.y*16+1,14,14)})}draw();gameTimer=setInterval(()=>{if(!alive)return;d=nd;let h={x:s[0].x+d.x,y:s[0].y+d.y};if(h.x<0||h.y<0||h.x>=20||h.y>=20||s.some(q=>q.x===h.x&&q.y===h.y)){alive=false;clearInterval(gameTimer);$('si').textContent='Game over';save('snake',score);return}s.unshift(h);if(h.x===food.x&&h.y===food.y){score++;$('sn').textContent=score;food={x:Math.random()*20|0,y:Math.random()*20|0}}else s.pop();draw()},130);let sx=0,sy=0;c.ontouchstart=e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY};c.ontouchend=e=>{let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>Math.abs(dy))window.snakeDir(dx>0?1:-1,0);else window.snakeDir(0,dy>0?1:-1)}}
+function rpsGame(a){let rounds=0,wins=0,choices=['Rock','Paper','Scissors'];a.innerHTML='<div class="big" id="rpsScore">0 / 5</div><p id="rpsMsg">Choose your move.</p><div class="row">'+choices.map(c=>`<button data-m="${c}">${c}</button>`).join('')+'</div>';a.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(rounds>=5)return;let p=b.dataset.m,c=choices[Math.random()*3|0];if(p===c){}else if((p==='Rock'&&c==='Scissors')||(p==='Paper'&&c==='Rock')||(p==='Scissors'&&c==='Paper'))wins++;rounds++;$('rpsScore').textContent=wins+' wins / '+rounds+' rounds';$('rpsMsg').textContent='You: '+p+' · Computer: '+c+(rounds===5?' · Match complete!':'');if(rounds===5){a.querySelectorAll('button').forEach(x=>x.disabled=true);save('rps',wins*20)}})}
+function guessGame(a){let secret=Math.floor(Math.random()*100)+1,tries=0;a.innerHTML='<p>Guess a number from 1 to 100.</p><input id="guessInput" type="number" min="1" max="100" placeholder="Your guess"><button id="guessBtn">Guess</button><p id="guessMsg">You have 7 tries.</p>';let left=7;$('guessBtn').onclick=()=>{let n=+$('guessInput').value;if(n<1||n>100)return;$('guessInput').value='';tries++;left--;if(n===secret){$('guessMsg').textContent='Correct! You found it in '+tries+' tries.';$('guessBtn').disabled=true;save('guess',Math.max(1,800-tries*100))}else if(left===0){$('guessMsg').textContent='Out of tries. The number was '+secret;$('guessBtn').disabled=true;save('guess',0)}else $('guessMsg').textContent=(n<secret?'Too low. ':'Too high. ')+left+' tries left.'}}
+function whackGame(a){let score=0,t=15,active=true;a.innerHTML='<div class="big" id="whackScore">0</div><div id="whackZone" style="height:170px;position:relative;background:#0b1421;border-radius:12px"><button id="whackBtn" style="position:absolute;left:40%;top:35%">⭐</button></div><p id="whackTime">15 seconds</p>';function move(){ $('whackBtn').style.left=Math.random()*80+'%';$('whackBtn').style.top=Math.random()*70+'%'}$('whackBtn').onclick=()=>{if(active){score++;$('whackScore').textContent=score;move()}};gameTimer=setInterval(()=>{t--;$('whackTime').textContent=t+' seconds';if(t<=0){active=false;clearInterval(gameTimer);$('whackBtn').disabled=true;save('whack',score)}},1000)}
+function simonGame(a){let seq=[],pos=0,level=0,colors=['#ef4444','#22c55e','#3b82f6','#eab308'];a.innerHTML='<div class="big" id="simonLevel">Level 0</div><div class="grid" style="grid-template-columns:repeat(2,90px);justify-content:center" id="simonPads"></div><p id="simonMsg">Press Start.</p><button id="simonStart">Start</button>';colors.forEach((c,i)=>{let b=document.createElement('button');b.style.background=c;b.style.height='80px';b.textContent=['Red','Green','Blue','Yellow'][i];b.onclick=()=>{if(!seq.length||pos>=seq.length)return;if(i!==seq[pos]){seq=[];$('simonMsg').textContent='Wrong sequence. Press Start to try again.';return}pos++;if(pos===seq.length){level++;$('simonLevel').textContent='Level '+level;$('simonMsg').textContent='Correct! Next level.';setTimeout(next,500)}};$('simonPads').append(b)});function next(){seq.push(Math.random()*4|0);pos=0;$('simonMsg').textContent='Repeat the sequence of '+seq.length+' colors.'} $('simonStart').onclick=()=>{seq=[];level=0;$('simonLevel').textContent='Level 0';next()};}
+function tttGame(a){let board=Array(9).fill(''),turn='X',done=false;a.innerHTML='<p>Two players on this device.</p><div class="grid" style="grid-template-columns:repeat(3,70px);justify-content:center" id="tttBoard"></div><p id="tttMsg">X goes first.</p><button id="tttReset">Restart</button>';function render(){let el=$('tttBoard');el.innerHTML='';board.forEach((v,i)=>{let b=document.createElement('button');b.className='alt';b.style.height='65px';b.style.fontSize='1.5rem';b.textContent=v;b.onclick=()=>move(i);el.append(b)})}function move(i){if(done||board[i])return;board[i]=turn;let wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];if(wins.some(w=>w.every(k=>board[k]===turn))){done=true;$('tttMsg').textContent=turn+' wins!';if(turn==='X')save('ttt',100)}else if(board.every(Boolean)){done=true;$('tttMsg').textContent='Draw!'}else{turn=turn==='X'?'O':'X';$('tttMsg').textContent=turn+' turn.'}render()}$('tttReset').onclick=()=>{board=Array(9).fill('');turn='X';done=false;$('tttMsg').textContent='X goes first.';render()};render()}
+function wordsGame(a){let words=['HORSE','GAMING','ARCADE','PUZZLE','SNAKE','PLAYER','NEON','TARGET'],round=0,score=0,current='';a.innerHTML='<div class="big" id="wordScore">0</div><h2 id="scrambled"></h2><input id="wordAnswer" placeholder="Unscramble the word"><button id="wordSubmit">Submit</button><p id="wordMsg">Solve as many as you can.</p>';function next(){current=words[Math.random()*words.length|0];$('scrambled').textContent=current.split('').sort(()=>Math.random()-.5).join('');$('wordAnswer').value=''}next();$('wordSubmit').onclick=()=>{if($('wordAnswer').value.trim().toUpperCase()===current){score+=10;$('wordScore').textContent=score;$('wordMsg').textContent='Correct!';round++;if(round>=8){$('wordSubmit').disabled=true;save('words',score);return}next()}else $('wordMsg').textContent='Try again.'}}
+</script>
+</body></html>
